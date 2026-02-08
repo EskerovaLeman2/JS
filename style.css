@@ -1,0 +1,74 @@
+:root {
+    --gold: #c5a059;
+    --dark: #0a0a0a;
+    --grey: #1a1a1a;
+}
+
+body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Nav */
+.main-nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000; padding: 25px 50px;
+    background: rgba(10,10,10,0.85); backdrop-filter: blur(15px);
+    transition: 0.4s;
+}
+
+.logo a { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: #fff; text-decoration: none; font-weight: bold; }
+.logo span { color: var(--gold); }
+
+.desktop-menu a { color: #fff; text-decoration: none; margin: 0 20px; font-size: 12px; letter-spacing: 2px; font-weight: 600; }
+.desktop-menu a:hover { color: var(--gold); }
+
+/* Hero */
+.hero-full {
+    height: 100vh; background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1500');
+    background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;
+}
+.hero-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); }
+.hero-content { position: relative; text-align: center; }
+.hero-content h1 { font-family: 'Cormorant Garamond', serif; font-size: 75px; line-height: 1.1; margin: 25px 0; }
+.hero-content h1 span { color: var(--gold); }
+
+/* Buttons */
+.btn-gold { background: var(--gold); color: #000; border: none; padding: 18px 45px; font-weight: 700; letter-spacing: 2px; transition: 0.3s; }
+.btn-gold:hover { background: #fff; transform: translateY(-5px); }
+.btn-gold-sm { background: var(--gold); color: #000; border: none; padding: 10px 25px; font-size: 11px; font-weight: 700; }
+
+/* Elegant Cards */
+.elegant-card {
+    background: var(--grey); overflow: hidden; position: relative; height: 500px; cursor: pointer;
+    transition: 0.5s ease;
+}
+.card-img { height: 100%; width: 100%; background-size: cover; background-position: center; opacity: 0.4; transition: 0.8s; }
+.elegant-card:hover .card-img { transform: scale(1.1); opacity: 0.2; }
+.card-info { position: absolute; bottom: 40px; left: 40px; }
+.card-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--gold); }
+
+/* Portfolio */
+.portfolio-item { position: relative; overflow: hidden; height: 450px; cursor: pointer; }
+.portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: 1s; opacity: 0.6; }
+.portfolio-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); display: flex; align-items: flex-end; padding: 40px; }
+.portfolio-item:hover img { transform: scale(1.05); opacity: 0.4; }
+
+/* Service Detail Modal */
+.service-modal {
+    position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.95);
+    z-index: 2000; display: none; align-items: center; justify-content: center; padding: 50px;
+}
+.modal-inner { background: #111; width: 100%; max-width: 900px; padding: 60px; position: relative; border: 1px solid #333; animation: fadeIn 0.5s ease; }
+.close-modal { position: absolute; top: 20px; right: 30px; background: none; border: none; color: #fff; font-size: 40px; cursor: pointer; }
+
+/* Pages Logic */
+.content-view { display: none; }
+.content-view.active { display: block; animation: slideUp 0.7s ease; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+.luxury-input { width: 100%; background: transparent; border: none; border-bottom: 1px solid #333; padding: 15px 0; color: #fff; margin-bottom: 30px; transition: 0.3s; }
+.luxury-input:focus { outline: none; border-color: var(--gold); }
+.py-custom { padding: 120px 0; }
+.section-heading { font-family: 'Cormorant Garamond', serif; font-size: 55px; }
